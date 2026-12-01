@@ -52,16 +52,16 @@
     "skills:validate": "printf '%s\\n' skills/*/ | xargs -P 0 -n 1 skills-ref validate",
     "test": "node --experimental-strip-types scripts/test.ts",
     "test:package": "node --experimental-strip-types scripts/test-package.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "bun run scripts/typecheck.ts"
   },
   "peerDependencies": {
     "@oxlint/plugins": "^1.91.0",
     "oxlint": "^1.91.0"
   },
   "devDependencies": {
-    "@oxlint/plugins": "1.95.0",
+    "@oxlint/plugins": "1.96.0",
     "@types/bun": "^1.3.14",
-    "oxlint": "1.95.0",
+    "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",
     "prettier": "^3.9.5",
     "skills-ref": "0.1.5",
