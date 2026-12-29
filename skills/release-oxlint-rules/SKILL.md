@@ -15,7 +15,9 @@ description: >-
    remote.
 2. Confirm `package.json` and `jsr.json` have the same current version and that
    its release exists. Resolve the next version from the requested major,
-   minor, patch, or exact version. Ask only when the release level is missing.
+   minor, patch, or exact version. When none was requested, a breaking change
+   or a feature raises the minor, a fix the patch. A breaking release, one that
+   makes people change their setup, is agreed with the maintainer first.
    Do not add a `v` prefix when the repository's existing tags omit it.
 3. Verify official npm `latest` metadata for `oxlint`, `@oxlint/plugins` and
    `oxlint-tsgolint`. Keep Oxlint and plugins on the same latest version, pinned
@@ -27,18 +29,15 @@ description: >-
    widens peer ranges; the local rule pins only the development dependencies.
    Resolve compatibility failures before releasing, without disabling rules or
    forcing transitive dependency upgrades.
-4. Update the version in `package.json` and `jsr.json` only when a version bump
-   is requested. Before committing, run `mise run check`, `mise run build`,
+4. Update the version in `package.json` and `jsr.json`. Before committing, run
+   `mise run check`, `mise run build`,
    `mise run test:package`, `npm pack --dry-run`, and
    `bunx jsr@0.14.3 publish --dry-run --allow-dirty`. The dirty-tree flag is
    required because the intended changes are not committed yet. The package
    check installs packed output with strict peers and verifies both recommended
    configs, actual shared-rule diagnostics and type-aware linting.
-5. Treat a direct request to create or publish the release as authorisation for
-   its version commit, push, and GitHub release. Follow the active environment's
-   guarded commit and push workflow, committing only the release metadata with
-   `Release Oxlint rules <version>`. A request to prepare or plan a release does
-   not authorise publication.
+5. Follow the active environment's guarded commit and push workflow, committing
+   only the release metadata with `Release Oxlint rules <version>`.
 6. Resolve the target only after the push with `git rev-parse HEAD`. Pass the
    resulting full 40-character SHA as the `--target` value when running
    `gh release create`. Never pass an abbreviated SHA as `target_commitish`.
